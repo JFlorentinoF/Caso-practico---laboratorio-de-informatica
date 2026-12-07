@@ -62,7 +62,7 @@ public:
 			memoriaRAM = r;
 		}
 		else {
-			cout << "ERROR. La memoria RAM debe ser mayor que cero.";
+			cout << "ERROR. La memoria RAM debe ser mayor que cero." << endl;
 		}
 	}
 
@@ -87,10 +87,11 @@ public:
 	}
 
 	void liberar() {
-		if (disponible == false) {
-
+		if (daNada == true) {
+			cout << "No se puede liberar. El equipo esta danado y requiere reparacion." << endl;
+		}
+		else if (disponible == false) {
 			disponible = true;
-
 			cout << "La computadora ha sido liberada correctamente." << endl;
 		}
 		else {
@@ -149,7 +150,9 @@ int main() {
 	string codigo, marca;
 	int ram;
 
-	cout << "\n\t===== REGISTRO DE COMPUTADORAS =====" << endl;
+	cout << "\t === CENTRO EDUCATIVO LOS SABIOS ===\n";
+	cout << "\t===== LABORATORIO DE INFORMATICA =====" << endl;
+	cout << "\n\t ---- REGISTRO DE COMPUTADORAS ----" << endl;
 
 	for (int j = 0; j < 3; j++) {
 		cout << "\nComputadora #" << j + 1;
@@ -193,8 +196,7 @@ int main() {
 			cout << "\nEquipos registrados: " << endl;
 			for (int j = 0; j < equipos.size(); j++) {
 				cout << j + 1 << ") "
-					<< equipos[j].getCodigo() << " - "
-					<< equipos[j].getMarca() << endl;
+					<< equipos[j].getCodigo() << " - " << equipos[j].getMarca() << endl;
 			}
 
 			cout << "\nSeleccione el numero del equipo: ";
